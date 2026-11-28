@@ -688,6 +688,9 @@
     --main-size: clamp(280px, 85dvw, 80rem);
     --section-size: clamp(280px, 85dvw, 80rem);
   }
+  #tablon, main, footer {
+    padding: var(--gap2);
+  }
   section#fullbody {
     padding-left: var(--bor-size) !important;
     padding-top: calc(var(--bor-size) + var(--nav-size)) !important;
