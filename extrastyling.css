@@ -96,7 +96,7 @@ input:autofill:active {
   -webkit-text-fill-color: var(--txt4) !important;
   font-style: italic !important;
   filter: none !important;
-  transition: all 5000s ease-in-out 0s;
+  transition: background-color 5000s ease-in-out 0s !important;
   background: var(--bg2) !important;
 }
 input[type="checkbox"],
