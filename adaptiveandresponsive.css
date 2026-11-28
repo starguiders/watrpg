@@ -167,7 +167,6 @@
   }
   .forum .for-cont {
     min-height: fit-content !important;
-    gap: var(--padd0) !important;
   }
   .forum .for-cont .for-desc {
     border: none !important;
@@ -201,7 +200,6 @@
   }
   .forum .for-cont {
     min-height: fit-content !important;
-    gap: var(--padd0) !important;
   }
   .forum .for-cont .for-desc {
     opacity: 1 !important;
@@ -242,7 +240,6 @@
   }
   .forum .for-cont {
     min-height: fit-content !important;
-    gap: var(--padd0) !important;
   }
   .forum .for-cont .for-desc {
     border: none !important;
@@ -254,98 +251,15 @@
   }
 }
 
-/* forum padding scale (forumcont + forumcont2 share the same steps) */
-@container forumcont2 (width > 900px) {
-  .for-cont {
-    padding: var(--padd6) !important;
-  }
-}
-@container forumcont (width < 450px) {
-  .for-cont {
-    padding: var(--padd4) !important;
-  }
-  .forum .for-ultimo {
-    padding: var(--padd2) !important;
-  }
-}
+/* forum padding/title sizes are handled by --paddclamp* / --fo-tit* in etc.css */
 @container forumcont (width < 400px) {
-  .for-cont {
-    padding: var(--padd3) !important;
-  }
-  .forum .for-ultimo {
-    padding: var(--padd1) !important;
-  }
   .for-ultimo .preicon {
     display: none !important;
-  }
-}
-@container forumcont (width < 350px) {
-  .for-cont {
-    padding: var(--padd2) !important;
-  }
-  .for-cont .for-title {
-    font: var(--fo-tit3) !important;
-    line-height: 100% !important;
-  }
-}
-@container forumcont (width < 300px) {
-  .for-cont {
-    padding: var(--padd1) !important;
-  }
-  .forum .for-ultimo {
-    padding: var(--padd0) !important;
-  }
-  .for-cont .for-title {
-    font-size: 1.5rem !important;
-  }
-}
-@container forumcont2 (width < 900px) {
-  .for-bigdesc > div {
-    padding: var(--padd2) !important;
-  }
-}
-@container forumcont2 (width < 750px) {
-  .for-bigdesc > div {
-    padding: var(--padd1) !important;
-  }
-}
-@container forumcont2 (width < 450px) {
-  .for-cont {
-    padding: var(--padd4) !important;
-  }
-  .forum .for-ultimo {
-    padding: var(--padd2) !important;
   }
 }
 @container forumcont2 (width < 400px) {
-  .for-cont {
-    padding: var(--padd3) !important;
-  }
-  .forum .for-ultimo {
-    padding: var(--padd1) !important;
-  }
   .for-ultimo .preicon {
     display: none !important;
-  }
-}
-@container forumcont2 (width < 350px) {
-  .for-cont {
-    padding: var(--padd2) !important;
-  }
-  .for-cont .for-title {
-    font: var(--fo-tit3) !important;
-    line-height: 100% !important;
-  }
-}
-@container forumcont2 (width < 300px) {
-  .for-cont {
-    padding: var(--padd1) !important;
-  }
-  .forum .for-ultimo {
-    padding: var(--padd0) !important;
-  }
-  .for-cont .for-title {
-    font-size: 1.5rem !important;
   }
 }
 
@@ -364,9 +278,6 @@
     grid-template-columns: auto;
     grid-template-rows: auto;
   }
-  .topic-cont > * {
-    padding: var(--padd1) !important;
-  }
   .topic-cont .topic-cont-info {
     border-right: none !important;
     border-bottom: var(--bor-t);
@@ -380,9 +291,6 @@
   }
 }
 @container innercont (width < 650px) {
-  .topic-cont > * {
-    padding: var(--padd0) !important;
-  }
   .cat-menu {
     flex-direction: column !important;
     gap: var(--gap3) !important;
@@ -430,10 +338,6 @@
   .topic-cont-last .topcolast-deets .topic-cont-last-info > span,
   .topic-cont-info .top-desc {
     display: none !important;
-  }
-  .topco-info.flex.f-col > div {
-    font-size: var(--fs-bigger);
-    max-height: var(--fs-bigger);
   }
 }
 @container innercont (width < 500px) {
@@ -632,13 +536,16 @@
    RESPONSIVE THINGIES (media queries)
    ========================================================================== */
 
+/* NOTE: etc.css declares its variables on `:root, *, :before, :after`, so every
+   element holds its own copy. Overriding on `:root` alone only changes <html>.
+   Variable overrides here use `:root, :root *, :root ::before, :root ::after`
+   so they reach every element (and win over etc.css regardless of load order). */
+
 /* big backgrounds for very tall or very wide screens */
 @media screen and (min-height: 1600px), screen and (min-width: 2400px) {
-  .dark-mode {
-    --bgimg: url("https://c.l3n.co/i/DVi7jM.png");
-  }
-  .light-mode {
-    --bgimg: url("https://a.l3n.co/i/DViSCk.png");
+  :root, :root *, :root ::before, :root ::after {
+    --baseoscura: url("https://c.l3n.co/i/DVi7jM.png");
+    --baseclara: url("https://a.l3n.co/i/DViSCk.png");
   }
 }
 
@@ -654,7 +561,7 @@
   }
 }
 @media screen and (min-height: 1301px) and (max-height: 1400px) {
-  :root {
+  :root, :root *, :root ::before, :root ::after {
     --nav-panel-size: 25rem;
   }
   #fulluserpanel .textconfig select option:is([value*="10"], [value*="11"], [value*="12"], [value*="22"], [value*="23"], [value*="24"]) {
@@ -662,7 +569,7 @@
   }
 }
 @media screen and (min-height: 1401px) {
-  :root {
+  :root, :root *, :root ::before, :root ::after {
     --nav-panel-size: 27.2rem;
   }
   #fulluserpanel .textconfig select option:is([value*="10"], [value*="11"], [value*="12"], [value*="13"], [value*="15"], [value*="16"]) {
@@ -671,11 +578,6 @@
   .monomer-modal,
   #fulllinkspanel {
     width: 100%;
-  }
-}
-@media screen and (min-height: 840px) and (min-width: 1300px) {
-  :root {
-    --fs-title: 7.6rem;
   }
 }
 
@@ -691,7 +593,7 @@
   }
 }
 @media screen and (min-height: 1301px) and (max-height: 1700px) and (min-width: 750px) and (max-width: 1100px) {
-  :root {
+  :root, :root *, :root ::before, :root ::after {
     --nav-size: 5rem;
   }
   header {
@@ -730,23 +632,13 @@
 
 /* wide screens */
 @media screen and (min-width: 1500px) {
-  :root {
+  :root, :root *, :root ::before, :root ::after {
     --nav-panel-size: 25rem;
-  }
-}
-@media screen and (min-height: 1301px), screen and (min-width: 1500px) {
-  :root {
-    --squircle-size: calc((var(--nav-panel-size) / 3) - var(--padd1) - 3px);
-  }
-  @supports not selector(::-webkit-scrollbar) {
-    :root {
-      --squircle-size: calc((var(--nav-panel-size) / 3) - var(--padd1));
-    }
   }
 }
 
 @media screen and (max-width: 750px) {
-  :root {
+  :root, :root *, :root ::before, :root ::after {
     --squircle-size: calc((var(--nav-panel-size) / 3) - var(--padd1));
   }
   header {
@@ -787,16 +679,14 @@
   .notification.alert {
     right: calc(var(--bor-size) * 2) !important;
   }
-  #cp-main {
-    padding: var(--padd5);
-  }
 }
 
 @media screen and (max-width: 550px) {
-  :root {
+  :root, :root *, :root ::before, :root ::after {
     --filt1: grayscale(1) blur(5px);
-    --nav-panel-size: 25rem;
     --squircle-size: 6rem;
+    --main-size: clamp(280px, 85dvw, 80rem);
+    --section-size: clamp(280px, 85dvw, 80rem);
   }
   section#fullbody {
     padding-left: var(--bor-size) !important;
@@ -862,11 +752,6 @@
   .switcheroo__squircles {
     grid-template-columns: repeat(auto-fit, var(--squircle-size));
     gap: var(--gap2);
-  }
-  main,
-  footer,
-  #tablon {
-    width: clamp(20rem, 85dvw, 80rem);
   }
   /* stacked button rows */
   fieldset.submit-buttons {
@@ -941,20 +826,10 @@
   html:has(body#phpbb) {
     overscroll-behavior-y: auto !important;
   }
-  #cp-main {
-    padding: var(--padd1);
-  }
-  .category .forum .for-cont .for-title {
-    font-size: 1.4rem !important;
-    line-height: 100% !important;
-  }
 }
 @media screen and (max-width: 400px) {
-  :root {
+  :root, :root *, :root ::before, :root ::after {
     --squircle-size: 8rem;
-  }
-  #cp-main {
-    padding: var(--padd0);
   }
   .topco-info.flex.f-col > div > em {
     display: none !important;

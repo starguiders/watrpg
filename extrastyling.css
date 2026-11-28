@@ -2,6 +2,8 @@
 @supports not selector(::-webkit-scrollbar) {
   :root {
     scrollbar-color: var(--acc) transparent;
+  }
+  :root, :root *, :root ::before, :root ::after {
     --squircle-size: calc(var(--nav-panel-size) / 3 - var(--padd1));
   }
   body {
@@ -253,7 +255,7 @@ main:has(#cp-main) {
   margin: 0 !important;
   background: var(--bg2-80);
   backdrop-filter: var(--filt1);
-  padding: var(--padd6);
+  padding: var(--paddclamp2);
   border: var(--bor-t);
   container: ucpcont / inline-size;
   h1 {
